@@ -1,0 +1,27 @@
+import java.sql.*;
+
+public class DEMO {
+
+    public static void main(String[] args) throws Exception {
+
+        String sql = "select name from employees where id=2";
+        String url = "jdbc:postgresql://localhost:5432/mydb";
+        String username = "postgres";
+        String password = "PASSWORD";
+
+        Connection con = DriverManager.getConnection(url, username, password);
+        Statement st = con.createStatement();
+        ResultSet rs = st.executeQuery(sql);
+
+        if (rs.next()) {
+            String name = rs.getString(1);
+            System.out.println(name);
+        } else {
+            System.out.println("No employee found with id=2");
+        }
+
+        rs.close();
+        st.close();
+        con.close();
+    }
+}
